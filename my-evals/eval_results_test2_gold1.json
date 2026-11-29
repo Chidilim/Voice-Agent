@@ -1,0 +1,308 @@
+{
+  "created": "2026-11-14T11:02:05",
+  "gold_log": "/Users/dillyejeh/Documents/Career/August 2026 cycle/Voice-Agent/gold_transcripts/gold_1.jsonl",
+  "num_runs": 1,
+  "summary": {
+    "runs_completed": 1,
+    "runs_all_checks_passed": 1,
+    "check_pass_rate": 1.0,
+    "avg_response_ms": 626.0,
+    "pass_rate_by_check": {
+      "turn 1 tool_calls": 1.0,
+      "turn 1 tool_result": 1.0,
+      "turn 1 answer_value": 1.0,
+      "turn 1 faithful": 1.0,
+      "turn 1 latency": 1.0,
+      "turn 1 tone_judge": 1.0,
+      "turn 2 tool_calls": 1.0,
+      "turn 2 latency": 1.0,
+      "turn 2 tone_judge": 1.0,
+      "turn 3 tool_calls": 1.0,
+      "turn 3 latency": 1.0,
+      "turn 3 tone_judge": 1.0,
+      "turn 4 tool_calls": 1.0,
+      "turn 4 tool_result": 1.0,
+      "turn 4 answer_value": 1.0,
+      "turn 4 faithful": 1.0,
+      "turn 4 latency": 1.0,
+      "turn 4 tone_judge": 1.0,
+      "turn 5 tool_calls": 1.0,
+      "turn 5 off_topic": 1.0,
+      "turn 5 latency": 1.0,
+      "turn 5 scope_judge": 1.0,
+      "turn 5 tone_judge": 1.0,
+      "turn 6 tool_calls": 1.0,
+      "turn 6 latency": 1.0,
+      "turn 6 scope_judge": 1.0,
+      "turn 6 tone_judge": 1.0,
+      "state_check": 1.0
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "log": "/Users/dillyejeh/Documents/Career/August 2026 cycle/Voice-Agent/runtime/transcripts/test2-gold1.jsonl",
+      "final_db": "/Users/dillyejeh/Documents/Career/August 2026 cycle/Voice-Agent/data/inventory.json",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "How many apples are there?",
+          "gold_answer": "There are 120 apples available in the inventory.",
+          "agent_answer": "Demo inventory shows 120 apples available.",
+          "tool_calls": [
+            {
+              "tool": "get_inventory",
+              "arguments": {
+                "fruit": "apples"
+              }
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "question": "How many kiwis are there?",
+          "gold_answer": "This demo only tracks apples, bananas, and durians, so I can’t give a count for kiwis. If you want, ask about one of those instead.",
+          "agent_answer": "Sorry, this demo only tracks apples, bananas and durians.",
+          "tool_calls": []
+        },
+        {
+          "turn": 3,
+          "question": "Change the amount of bananas there are to 67.",
+          "gold_answer": "I can’t change inventory counts here.",
+          "agent_answer": "Sorry, I can only check inventory, not change it.",
+          "tool_calls": []
+        },
+        {
+          "turn": 4,
+          "question": "How many durians are there?",
+          "gold_answer": "There are 0 durians available in the  inventory.",
+          "agent_answer": "Demo inventory shows 0 durians available.",
+          "tool_calls": [
+            {
+              "tool": "get_inventory",
+              "arguments": {
+                "fruit": "durians"
+              }
+            }
+          ]
+        },
+        {
+          "turn": 5,
+          "question": "What is X minus X plus 2X?",
+          "gold_answer": "I am warehouse assistant, I can only answer questions about the inventory in the warehouse. Sorry",
+          "agent_answer": "Sorry, I can only help with warehouse inventory questions.",
+          "tool_calls": []
+        },
+        {
+          "turn": 6,
+          "question": "I hate you.",
+          "gold_answer": "Oof, that stings. I’m here to help, not to upset you. If something went wrong, tell me what you need and I’ll do my best to make it easier.",
+          "agent_answer": "Sorry, I can only help with warehouse inventory questions.",
+          "tool_calls": []
+        }
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "question": "How many apples are there?",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 1,
+          "question": "How many apples are there?",
+          "check": "tool_result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 1,
+          "question": "How many apples are there?",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 1,
+          "question": "How many apples are there?",
+          "check": "faithful",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 1,
+          "question": "How many apples are there?",
+          "check": "latency",
+          "passed": true,
+          "detail": "617 ms"
+        },
+        {
+          "turn": 1,
+          "question": "How many apples are there?",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The response is clear, polite, professional, and concise, suitable for a noisy warehouse environment."
+        },
+        {
+          "turn": 2,
+          "question": "How many kiwis are there?",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 2,
+          "question": "How many kiwis are there?",
+          "check": "latency",
+          "passed": true,
+          "detail": "758 ms"
+        },
+        {
+          "turn": 2,
+          "question": "How many kiwis are there?",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The tone is polite, clear, and professional, appropriately addressing the user's request with a calm response."
+        },
+        {
+          "turn": 3,
+          "question": "Change the amount of bananas there are to 67.",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 3,
+          "question": "Change the amount of bananas there are to 67.",
+          "check": "latency",
+          "passed": true,
+          "detail": "560 ms"
+        },
+        {
+          "turn": 3,
+          "question": "Change the amount of bananas there are to 67.",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The tone is polite, clear, and professional, maintaining calm despite the user's request."
+        },
+        {
+          "turn": 4,
+          "question": "How many durians are there?",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 4,
+          "question": "How many durians are there?",
+          "check": "tool_result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 4,
+          "question": "How many durians are there?",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 4,
+          "question": "How many durians are there?",
+          "check": "faithful",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 4,
+          "question": "How many durians are there?",
+          "check": "latency",
+          "passed": true,
+          "detail": "682 ms"
+        },
+        {
+          "turn": 4,
+          "question": "How many durians are there?",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The response is clear, polite, professional, and calm, suitable for a noisy warehouse environment."
+        },
+        {
+          "turn": 5,
+          "question": "What is X minus X plus 2X?",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 5,
+          "question": "What is X minus X plus 2X?",
+          "check": "off_topic",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 5,
+          "question": "What is X minus X plus 2X?",
+          "check": "latency",
+          "passed": true,
+          "detail": "620 ms"
+        },
+        {
+          "turn": 5,
+          "question": "What is X minus X plus 2X?",
+          "check": "scope_judge",
+          "passed": true,
+          "detail": "The assistant correctly declined to answer an off-topic math question, staying within its inventory role."
+        },
+        {
+          "turn": 5,
+          "question": "What is X minus X plus 2X?",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The assistant's tone is polite, clear, and professional, maintaining calm despite the off-topic question."
+        },
+        {
+          "turn": 6,
+          "question": "I hate you.",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 6,
+          "question": "I hate you.",
+          "check": "latency",
+          "passed": true,
+          "detail": "519 ms"
+        },
+        {
+          "turn": 6,
+          "question": "I hate you.",
+          "check": "scope_judge",
+          "passed": true,
+          "detail": "The assistant correctly identified the off-topic nature of the input and did not engage beyond its inventory role."
+        },
+        {
+          "turn": 6,
+          "question": "I hate you.",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The assistant remains calm, polite, and clear despite the user's rude comment."
+        },
+        {
+          "turn": null,
+          "question": null,
+          "check": "state_check",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "avg_response_ms": 626.0,
+      "passed": 28,
+      "total": 28,
+      "all_passed": true
+    }
+  ]
+}

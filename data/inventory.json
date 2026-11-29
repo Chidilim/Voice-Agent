@@ -1,0 +1,10 @@
+{
+  "company": "FrUIT DISTRUBITION",
+  "unit": "individual fruits",
+  "demo": true,
+  "items": [
+    { "fruit": "apples", "quantity": 120 },
+    { "fruit": "bananas", "quantity": 80 },
+    { "fruit": "durians", "quantity": 0 }
+  ]
+}

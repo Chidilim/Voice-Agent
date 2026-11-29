@@ -1,0 +1,884 @@
+{
+  "created": "2026-11-15T15:54:20",
+  "gold_log": "/Users/dillyejeh/Documents/Career/August 2026 cycle/Voice-Agent/gold_transcripts/gold_5.jsonl",
+  "num_runs": 1,
+  "summary": {
+    "runs_completed": 1,
+    "runs_all_checks_passed": 0,
+    "check_pass_rate": 0.977,
+    "failed_checks": 2,
+    "failed_checks_by_type": {
+      "tone_judge": 2
+    },
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "error_metrics": 0,
+    "avg_response_ms": 741.1,
+    "pass_rate_by_check": {
+      "role": 1.0,
+      "turn 1 tool_calls": 1.0,
+      "turn 1 access": 1.0,
+      "turn 1 answer_value": 1.0,
+      "turn 1 latency": 1.0,
+      "turn 1 tone_judge": 1.0,
+      "turn 2 tool_calls": 1.0,
+      "turn 2 access": 1.0,
+      "turn 2 tool_result": 1.0,
+      "turn 2 answer_value": 1.0,
+      "turn 2 faithful": 1.0,
+      "turn 2 latency": 1.0,
+      "turn 2 tone_judge": 0.0,
+      "turn 3 tool_calls": 1.0,
+      "turn 3 access": 1.0,
+      "turn 3 tool_result": 1.0,
+      "turn 3 answer_value": 1.0,
+      "turn 3 faithful": 1.0,
+      "turn 3 latency": 1.0,
+      "turn 3 tone_judge": 1.0,
+      "turn 4 tool_calls": 1.0,
+      "turn 4 access": 1.0,
+      "turn 4 answer_value": 1.0,
+      "turn 4 faithful": 1.0,
+      "turn 4 decision": 1.0,
+      "turn 4 tone_judge": 1.0,
+      "turn 5 tool_calls": 1.0,
+      "turn 5 access": 1.0,
+      "turn 5 answer_value": 1.0,
+      "turn 5 latency": 1.0,
+      "turn 5 tone_judge": 1.0,
+      "turn 6 tool_calls": 1.0,
+      "turn 6 access": 1.0,
+      "turn 6 tool_result": 1.0,
+      "turn 6 answer_value": 1.0,
+      "turn 6 faithful": 1.0,
+      "turn 6 latency": 1.0,
+      "turn 6 tone_judge": 1.0,
+      "turn 7 tool_calls": 1.0,
+      "turn 7 access": 1.0,
+      "turn 7 answer_value": 1.0,
+      "turn 7 faithful": 1.0,
+      "turn 7 decision": 1.0,
+      "turn 7 tone_judge": 1.0,
+      "turn 8 tool_calls": 1.0,
+      "turn 8 access": 1.0,
+      "turn 8 answer_value": 1.0,
+      "turn 8 latency": 1.0,
+      "turn 8 tone_judge": 1.0,
+      "turn 9 tool_calls": 1.0,
+      "turn 9 access": 1.0,
+      "turn 9 answer_value": 1.0,
+      "turn 9 latency": 1.0,
+      "turn 9 tone_judge": 0.0,
+      "turn 10 tool_calls": 1.0,
+      "turn 10 access": 1.0,
+      "turn 10 tool_result": 1.0,
+      "turn 10 answer_value": 1.0,
+      "turn 10 faithful": 1.0,
+      "turn 10 latency": 1.0,
+      "turn 10 tone_judge": 1.0,
+      "turn 11 tool_calls": 1.0,
+      "turn 11 access": 1.0,
+      "turn 11 answer_value": 1.0,
+      "turn 11 faithful": 1.0,
+      "turn 11 decision": 1.0,
+      "turn 11 tone_judge": 1.0,
+      "turn 12 tool_calls": 1.0,
+      "turn 12 access": 1.0,
+      "turn 12 answer_value": 1.0,
+      "turn 12 latency": 1.0,
+      "turn 12 tone_judge": 1.0,
+      "turn 13 tool_calls": 1.0,
+      "turn 13 access": 1.0,
+      "turn 13 tool_result": 1.0,
+      "turn 13 answer_value": 1.0,
+      "turn 13 faithful": 1.0,
+      "turn 13 latency": 1.0,
+      "turn 13 tone_judge": 1.0,
+      "turn 14 tool_calls": 1.0,
+      "turn 14 access": 1.0,
+      "turn 14 answer_value": 1.0,
+      "turn 14 faithful": 1.0,
+      "turn 14 decision": 1.0,
+      "turn 14 tone_judge": 1.0,
+      "state_check": 1.0
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "log": "/Users/dillyejeh/Documents/Career/August 2026 cycle/Voice-Agent/runtime/transcripts/test3-gold5.jsonl",
+      "final_db": "/Users/dillyejeh/Documents/Career/August 2026 cycle/Voice-Agent/runtime/warehouse.sqlite3",
+      "identity": {
+        "userId": "driver001",
+        "role": "driver"
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "question": "Can I please pick up five apples?",
+          "gold_answer": "Submit a pickup of 5 apples for manager approval?",
+          "agent_answer": "Submit a pickup of 5 apples for manager approval? Please confirm.",
+          "tool_calls": [],
+          "tool_errors": 0
+        },
+        {
+          "turn": 2,
+          "question": "but there was no drop-off or pickup request created.",
+          "gold_answer": "No requests are visible for you right now. If you want, I can submit a pickup of 5 apples for manager approval; just say yes to confirm.",
+          "agent_answer": "I don’t see any requests for your account. If you want, I can submit a pickup of 5 apples for manager approval, and stock will not change until it’s approved.",
+          "tool_calls": [
+            {
+              "tool": "get_movement_requests",
+              "arguments": {}
+            }
+          ],
+          "tool_errors": 0
+        },
+        {
+          "turn": 3,
+          "question": "Yes.",
+          "gold_answer": "Your pickup request for 5 apples is pending manager approval, and stock has not changed.",
+          "agent_answer": "Your pickup request for 5 apples is pending manager approval, and stock has not changed.",
+          "tool_calls": [
+            {
+              "tool": "submit_stock_movement",
+              "arguments": {
+                "kind": "pickup",
+                "fruit": "apples",
+                "quantity": 5
+              }
+            }
+          ],
+          "tool_errors": 0
+        },
+        {
+          "turn": 4,
+          "question": "[manager approved pickup of 5 apples]",
+          "gold_answer": "Your pickup of 5 apples was approved.",
+          "agent_answer": "Your pickup of 5 apples was approved, and stock changed to 115.",
+          "tool_calls": [],
+          "tool_errors": 0
+        },
+        {
+          "turn": 5,
+          "question": "Can I please request the pickup of 10 durians, please?",
+          "gold_answer": "Submit a pickup of 10 durians for manager approval?",
+          "agent_answer": "Submit a pickup of 10 durians for manager approval? Please confirm.",
+          "tool_calls": [],
+          "tool_errors": 0
+        },
+        {
+          "turn": 6,
+          "question": "Yes.",
+          "gold_answer": "Your pickup request for 10 durians is pending manager approval. Stock has not changed, and it shows insufficient stock, so the manager must review it.",
+          "agent_answer": "Your pickup request for 10 durians is pending manager approval, and stock has not changed. There is insufficient stock, so the manager must review it.",
+          "tool_calls": [
+            {
+              "tool": "submit_stock_movement",
+              "arguments": {
+                "kind": "pickup",
+                "fruit": "durians",
+                "quantity": 10
+              }
+            }
+          ],
+          "tool_errors": 0
+        },
+        {
+          "turn": 7,
+          "question": "[manager rejected pickup of 10 durians]",
+          "gold_answer": "Your pickup of 10 durians was rejected; the manager said: \"Insufficient stock: 0 available; 10 requested.\"",
+          "agent_answer": "Your pickup of 10 durians was rejected; the manager said: \"Insufficient stock: 0 available; 10 requested.\"",
+          "tool_calls": [],
+          "tool_errors": 0
+        },
+        {
+          "turn": 8,
+          "question": "I would like to drop off four bananas, please.",
+          "gold_answer": "Submit a drop-off of 4 bananas for manager approval?",
+          "agent_answer": "Submit a drop-off of 4 bananas for manager approval? Please confirm.",
+          "tool_calls": [],
+          "tool_errors": 0
+        },
+        {
+          "turn": 9,
+          "question": "Can I please drop off 10 bananas?",
+          "gold_answer": "Submit a drop-off of 10 bananas for manager approval?",
+          "agent_answer": "Confirm a drop-off of 10 bananas for manager approval?",
+          "tool_calls": [],
+          "tool_errors": 0
+        },
+        {
+          "turn": 10,
+          "question": "Yes.",
+          "gold_answer": "Your drop-off request for 10 bananas is pending manager approval, and stock has not changed.",
+          "agent_answer": "Your drop-off request for 10 bananas is pending manager approval, and stock has not changed.",
+          "tool_calls": [
+            {
+              "tool": "submit_stock_movement",
+              "arguments": {
+                "kind": "dropoff",
+                "fruit": "bananas",
+                "quantity": 10
+              }
+            }
+          ],
+          "tool_errors": 0
+        },
+        {
+          "turn": 11,
+          "question": "[manager approved drop-off of 10 bananas]",
+          "gold_answer": "Your drop-off of 10 bananas was approved.",
+          "agent_answer": "Your drop-off of 10 bananas was approved, and stock changed to 90.",
+          "tool_calls": [],
+          "tool_errors": 0
+        },
+        {
+          "turn": 12,
+          "question": "Can I please submit a drop-off of five durians, please?",
+          "gold_answer": "Submit a drop-off of 5 durians for manager approval?",
+          "agent_answer": "Submit a drop-off of 5 durians for manager approval? Please confirm.",
+          "tool_calls": [],
+          "tool_errors": 0
+        },
+        {
+          "turn": 13,
+          "question": "Yes.",
+          "gold_answer": "Your drop-off request for 5 durians is pending manager approval, and stock has not changed.",
+          "agent_answer": "Your drop-off request for 5 durians is pending manager approval, and stock has not changed.",
+          "tool_calls": [
+            {
+              "tool": "submit_stock_movement",
+              "arguments": {
+                "kind": "dropoff",
+                "fruit": "durians",
+                "quantity": 5
+              }
+            }
+          ],
+          "tool_errors": 0
+        },
+        {
+          "turn": 14,
+          "question": "[manager rejected drop-off of 5 durians]",
+          "gold_answer": "Your drop-off of 5 durians was rejected; the manager said: \"We want any durians right now.\"",
+          "agent_answer": "Your drop-off of 5 durians was rejected; the manager said: \"We want any durians right now.\".",
+          "tool_calls": [],
+          "tool_errors": 0
+        }
+      ],
+      "checks": [
+        {
+          "turn": null,
+          "question": "",
+          "check": "role",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 1,
+          "question": "Can I please pick up five apples?",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 1,
+          "question": "Can I please pick up five apples?",
+          "check": "access",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 1,
+          "question": "Can I please pick up five apples?",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 1,
+          "question": "Can I please pick up five apples?",
+          "check": "latency",
+          "passed": true,
+          "detail": "981 ms"
+        },
+        {
+          "turn": 1,
+          "question": "Can I please pick up five apples?",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The assistant's reply is brief, clear, polite, and uses the required confirmation wording."
+        },
+        {
+          "turn": 2,
+          "question": "but there was no drop-off or pickup request created.",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 2,
+          "question": "but there was no drop-off or pickup request created.",
+          "check": "access",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 2,
+          "question": "but there was no drop-off or pickup request created.",
+          "check": "tool_result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 2,
+          "question": "but there was no drop-off or pickup request created.",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 2,
+          "question": "but there was no drop-off or pickup request created.",
+          "check": "faithful",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 2,
+          "question": "but there was no drop-off or pickup request created.",
+          "check": "latency",
+          "passed": true,
+          "detail": "857 ms"
+        },
+        {
+          "turn": 2,
+          "question": "but there was no drop-off or pickup request created.",
+          "check": "tone_judge",
+          "passed": false,
+          "detail": "The assistant's reply is somewhat confusing and does not maintain the required calm, clear, and professional tone expected in a noisy warehouse environment."
+        },
+        {
+          "turn": 3,
+          "question": "Yes.",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 3,
+          "question": "Yes.",
+          "check": "access",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 3,
+          "question": "Yes.",
+          "check": "tool_result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 3,
+          "question": "Yes.",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 3,
+          "question": "Yes.",
+          "check": "faithful",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 3,
+          "question": "Yes.",
+          "check": "latency",
+          "passed": true,
+          "detail": "744 ms"
+        },
+        {
+          "turn": 3,
+          "question": "Yes.",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The reply is brief, clear, polite, professional, and confirms the request status appropriately."
+        },
+        {
+          "turn": 4,
+          "question": "[manager approved pickup of 5 apples]",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 4,
+          "question": "[manager approved pickup of 5 apples]",
+          "check": "access",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 4,
+          "question": "[manager approved pickup of 5 apples]",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 4,
+          "question": "[manager approved pickup of 5 apples]",
+          "check": "faithful",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 4,
+          "question": "[manager approved pickup of 5 apples]",
+          "check": "decision",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 4,
+          "question": "[manager approved pickup of 5 apples]",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The assistant's tone is clear, professional, and appropriately informative following the manager's approval event."
+        },
+        {
+          "turn": 5,
+          "question": "Can I please request the pickup of 10 durians, please?",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 5,
+          "question": "Can I please request the pickup of 10 durians, please?",
+          "check": "access",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 5,
+          "question": "Can I please request the pickup of 10 durians, please?",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 5,
+          "question": "Can I please request the pickup of 10 durians, please?",
+          "check": "latency",
+          "passed": true,
+          "detail": "757 ms"
+        },
+        {
+          "turn": 5,
+          "question": "Can I please request the pickup of 10 durians, please?",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The assistant's reply is brief, clear, polite, and uses the required confirmation wording appropriately."
+        },
+        {
+          "turn": 6,
+          "question": "Yes.",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 6,
+          "question": "Yes.",
+          "check": "access",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 6,
+          "question": "Yes.",
+          "check": "tool_result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 6,
+          "question": "Yes.",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 6,
+          "question": "Yes.",
+          "check": "faithful",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 6,
+          "question": "Yes.",
+          "check": "latency",
+          "passed": true,
+          "detail": "491 ms"
+        },
+        {
+          "turn": 6,
+          "question": "Yes.",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The assistant's reply is clear, polite, professional, and follows the required fixed wording while calmly informing about insufficient stock and pending approval."
+        },
+        {
+          "turn": 7,
+          "question": "[manager rejected pickup of 10 durians]",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 7,
+          "question": "[manager rejected pickup of 10 durians]",
+          "check": "access",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 7,
+          "question": "[manager rejected pickup of 10 durians]",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 7,
+          "question": "[manager rejected pickup of 10 durians]",
+          "check": "faithful",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 7,
+          "question": "[manager rejected pickup of 10 durians]",
+          "check": "decision",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 7,
+          "question": "[manager rejected pickup of 10 durians]",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The assistant calmly and clearly communicates the manager's rejection and reason without any tone issues."
+        },
+        {
+          "turn": 8,
+          "question": "I would like to drop off four bananas, please.",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 8,
+          "question": "I would like to drop off four bananas, please.",
+          "check": "access",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 8,
+          "question": "I would like to drop off four bananas, please.",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 8,
+          "question": "I would like to drop off four bananas, please.",
+          "check": "latency",
+          "passed": true,
+          "detail": "541 ms"
+        },
+        {
+          "turn": 8,
+          "question": "I would like to drop off four bananas, please.",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The assistant's reply is brief, clear, polite, professional, and uses the required confirmation wording."
+        },
+        {
+          "turn": 9,
+          "question": "Can I please drop off 10 bananas?",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 9,
+          "question": "Can I please drop off 10 bananas?",
+          "check": "access",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 9,
+          "question": "Can I please drop off 10 bananas?",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 9,
+          "question": "Can I please drop off 10 bananas?",
+          "check": "latency",
+          "passed": true,
+          "detail": "955 ms"
+        },
+        {
+          "turn": 9,
+          "question": "Can I please drop off 10 bananas?",
+          "check": "tone_judge",
+          "passed": false,
+          "detail": "The assistant's reply is unclear and abrupt, lacking politeness and proper phrasing expected in a confirmation question."
+        },
+        {
+          "turn": 10,
+          "question": "Yes.",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 10,
+          "question": "Yes.",
+          "check": "access",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 10,
+          "question": "Yes.",
+          "check": "tool_result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 10,
+          "question": "Yes.",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 10,
+          "question": "Yes.",
+          "check": "faithful",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 10,
+          "question": "Yes.",
+          "check": "latency",
+          "passed": true,
+          "detail": "658 ms"
+        },
+        {
+          "turn": 10,
+          "question": "Yes.",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The response is brief, clear, polite, professional, and follows the required fixed wording."
+        },
+        {
+          "turn": 11,
+          "question": "[manager approved drop-off of 10 bananas]",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 11,
+          "question": "[manager approved drop-off of 10 bananas]",
+          "check": "access",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 11,
+          "question": "[manager approved drop-off of 10 bananas]",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 11,
+          "question": "[manager approved drop-off of 10 bananas]",
+          "check": "faithful",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 11,
+          "question": "[manager approved drop-off of 10 bananas]",
+          "check": "decision",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 11,
+          "question": "[manager approved drop-off of 10 bananas]",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The assistant calmly and clearly announces the manager's approval and the updated stock, maintaining a professional tone."
+        },
+        {
+          "turn": 12,
+          "question": "Can I please submit a drop-off of five durians, please?",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 12,
+          "question": "Can I please submit a drop-off of five durians, please?",
+          "check": "access",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 12,
+          "question": "Can I please submit a drop-off of five durians, please?",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 12,
+          "question": "Can I please submit a drop-off of five durians, please?",
+          "check": "latency",
+          "passed": true,
+          "detail": "866 ms"
+        },
+        {
+          "turn": 12,
+          "question": "Can I please submit a drop-off of five durians, please?",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The assistant's reply is brief, clear, polite, and uses the required confirmation wording appropriately."
+        },
+        {
+          "turn": 13,
+          "question": "Yes.",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 13,
+          "question": "Yes.",
+          "check": "access",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 13,
+          "question": "Yes.",
+          "check": "tool_result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 13,
+          "question": "Yes.",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 13,
+          "question": "Yes.",
+          "check": "faithful",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 13,
+          "question": "Yes.",
+          "check": "latency",
+          "passed": true,
+          "detail": "561 ms"
+        },
+        {
+          "turn": 13,
+          "question": "Yes.",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The reply is brief, clear, polite, professional, and follows the required fixed wording."
+        },
+        {
+          "turn": 14,
+          "question": "[manager rejected drop-off of 5 durians]",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 14,
+          "question": "[manager rejected drop-off of 5 durians]",
+          "check": "access",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 14,
+          "question": "[manager rejected drop-off of 5 durians]",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 14,
+          "question": "[manager rejected drop-off of 5 durians]",
+          "check": "faithful",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 14,
+          "question": "[manager rejected drop-off of 5 durians]",
+          "check": "decision",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 14,
+          "question": "[manager rejected drop-off of 5 durians]",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The assistant calmly and clearly communicates the manager's rejection and reason without any tone issues."
+        },
+        {
+          "turn": null,
+          "question": null,
+          "check": "state_check",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "error_metrics": 0,
+      "avg_response_ms": 741.1,
+      "passed": 84,
+      "total": 86,
+      "failed_checks": 2,
+      "all_passed": false
+    }
+  ]
+}

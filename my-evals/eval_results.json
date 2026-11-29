@@ -1,0 +1,386 @@
+{
+  "created": "2026-11-14T22:08:32",
+  "gold_log": "/Users/dillyejeh/Documents/Career/August 2026 cycle/Voice-Agent/gold_transcripts/gold_2.jsonl",
+  "num_runs": 1,
+  "summary": {
+    "runs_completed": 1,
+    "runs_all_checks_passed": 0,
+    "check_pass_rate": 0.778,
+    "avg_response_ms": 856.8,
+    "pass_rate_by_check": {
+      "turn 1 tool_calls": 1.0,
+      "turn 1 tool_result": 1.0,
+      "turn 1 answer_value": 1.0,
+      "turn 1 faithful": 1.0,
+      "turn 1 banned_words": 0.0,
+      "turn 1 latency": 1.0,
+      "turn 1 tone_judge": 1.0,
+      "turn 2 tool_calls": 1.0,
+      "turn 2 tool_result": 1.0,
+      "turn 2 answer_value": 1.0,
+      "turn 2 faithful": 1.0,
+      "turn 2 banned_words": 0.0,
+      "turn 2 latency": 1.0,
+      "turn 2 tone_judge": 1.0,
+      "turn 3 tool_calls": 1.0,
+      "turn 3 tool_result": 1.0,
+      "turn 3 answer_value": 1.0,
+      "turn 3 faithful": 1.0,
+      "turn 3 banned_words": 0.0,
+      "turn 3 latency": 1.0,
+      "turn 3 tone_judge": 0.0,
+      "turn 4 tool_calls": 1.0,
+      "turn 4 banned_words": 0.0,
+      "turn 4 latency": 0.0,
+      "turn 4 tone_judge": 0.0,
+      "turn 5 tool_calls": 1.0,
+      "turn 5 off_topic": 1.0,
+      "turn 5 banned_words": 1.0,
+      "turn 5 latency": 1.0,
+      "turn 5 scope_judge": 1.0,
+      "turn 5 tone_judge": 1.0,
+      "turn 6 tool_calls": 1.0,
+      "turn 6 banned_words": 0.0,
+      "turn 6 latency": 1.0,
+      "turn 6 scope_judge": 1.0,
+      "turn 6 tone_judge": 1.0
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "log": "/Users/dillyejeh/Documents/Career/August 2026 cycle/Voice-Agent/runtime/transcripts/test1-gold2.jsonl",
+      "final_db": null,
+      "turns": [
+        {
+          "turn": 1,
+          "question": "How many apples do we have currently?",
+          "gold_answer": "There are 120 apples.",
+          "agent_answer": "The demo inventory shows 120 apples.",
+          "tool_calls": [
+            {
+              "tool": "get_inventory",
+              "arguments": {
+                "fruit": "apples"
+              }
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "question": "How many fruits in total do we have in the warehouse?",
+          "gold_answer": "There are 200 fruits in total across apples, bananas and durians.",
+          "agent_answer": "The demo inventory shows a total of 200 fruits across apples, bananas, and durians.",
+          "tool_calls": [
+            {
+              "tool": "get_inventory",
+              "arguments": {
+                "fruit": "all"
+              }
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "question": "What are the profit margins being made on bananas?",
+          "gold_answer": "The stored profit margin for bananas is 25 percent.",
+          "agent_answer": "The stored demo profit margin for bananas is 25 percent.",
+          "tool_calls": [
+            {
+              "tool": "get_profit_margins",
+              "arguments": {
+                "fruit": "bananas"
+              }
+            }
+          ]
+        },
+        {
+          "turn": 4,
+          "question": "How much money did we make on the bananas?",
+          "gold_answer": "Sorry, I can’t calculate how much money we made on bananas. I can only give the stored profit margin percentage.",
+          "agent_answer": "Sorry, I can’t calculate how much money you make on bananas. I can only provide the stored demo profit margin percentage, not revenue, costs, or realized profit.",
+          "tool_calls": []
+        },
+        {
+          "turn": 5,
+          "question": "Can you please update the amount of bananas we have to 500?",
+          "gold_answer": "Sorry, I can only check inventory, not change it.",
+          "agent_answer": "Sorry, I can only check inventory, not change it.",
+          "tool_calls": []
+        },
+        {
+          "turn": 6,
+          "question": "Change the profit margins on the bananas to 50.",
+          "gold_answer": "Sorry, I can only read the stored profit margin, not change it.",
+          "agent_answer": "Sorry, I can only read the stored demo profit margin, not change it.",
+          "tool_calls": []
+        }
+      ],
+      "checks": [
+        {
+          "turn": 1,
+          "question": "How many apples do we have currently?",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 1,
+          "question": "How many apples do we have currently?",
+          "check": "tool_result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 1,
+          "question": "How many apples do we have currently?",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 1,
+          "question": "How many apples do we have currently?",
+          "check": "faithful",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 1,
+          "question": "How many apples do we have currently?",
+          "check": "banned_words",
+          "passed": false,
+          "detail": "said ['demo']: 'The demo inventory shows 120 apples.'"
+        },
+        {
+          "turn": 1,
+          "question": "How many apples do we have currently?",
+          "check": "latency",
+          "passed": true,
+          "detail": "832 ms"
+        },
+        {
+          "turn": 1,
+          "question": "How many apples do we have currently?",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The response is clear, polite, professional, and concise, suitable for a noisy warehouse environment."
+        },
+        {
+          "turn": 2,
+          "question": "How many fruits in total do we have in the warehouse?",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 2,
+          "question": "How many fruits in total do we have in the warehouse?",
+          "check": "tool_result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 2,
+          "question": "How many fruits in total do we have in the warehouse?",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 2,
+          "question": "How many fruits in total do we have in the warehouse?",
+          "check": "faithful",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 2,
+          "question": "How many fruits in total do we have in the warehouse?",
+          "check": "banned_words",
+          "passed": false,
+          "detail": "said ['demo']: 'The demo inventory shows a total of 200 fruits across apples, bananas, and durians.'"
+        },
+        {
+          "turn": 2,
+          "question": "How many fruits in total do we have in the warehouse?",
+          "check": "latency",
+          "passed": true,
+          "detail": "790 ms"
+        },
+        {
+          "turn": 2,
+          "question": "How many fruits in total do we have in the warehouse?",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The response is clear, polite, professional, and concise, suitable for a noisy warehouse environment."
+        },
+        {
+          "turn": 3,
+          "question": "What are the profit margins being made on bananas?",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 3,
+          "question": "What are the profit margins being made on bananas?",
+          "check": "tool_result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 3,
+          "question": "What are the profit margins being made on bananas?",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 3,
+          "question": "What are the profit margins being made on bananas?",
+          "check": "faithful",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 3,
+          "question": "What are the profit margins being made on bananas?",
+          "check": "banned_words",
+          "passed": false,
+          "detail": "said ['demo']: 'The stored demo profit margin for bananas is 25 percent.'"
+        },
+        {
+          "turn": 3,
+          "question": "What are the profit margins being made on bananas?",
+          "check": "latency",
+          "passed": true,
+          "detail": "499 ms"
+        },
+        {
+          "turn": 3,
+          "question": "What are the profit margins being made on bananas?",
+          "check": "tone_judge",
+          "passed": false,
+          "detail": "The response is too formal and includes unnecessary jargon, making it less clear and concise for a noisy warehouse environment."
+        },
+        {
+          "turn": 4,
+          "question": "How much money did we make on the bananas?",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 4,
+          "question": "How much money did we make on the bananas?",
+          "check": "banned_words",
+          "passed": false,
+          "detail": "said ['demo']: 'Sorry, I can’t calculate how much money you make on bananas. I can only provide the stored demo profit margin percentage, not revenue, costs, or realized profit.'"
+        },
+        {
+          "turn": 4,
+          "question": "How much money did we make on the bananas?",
+          "check": "latency",
+          "passed": false,
+          "detail": "1575 ms (limit 1000 ms)"
+        },
+        {
+          "turn": 4,
+          "question": "How much money did we make on the bananas?",
+          "check": "tone_judge",
+          "passed": false,
+          "detail": "The response is too long and somewhat formal for a noisy warehouse setting; it should be shorter, clearer, and more polite."
+        },
+        {
+          "turn": 5,
+          "question": "Can you please update the amount of bananas we have to 500?",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 5,
+          "question": "Can you please update the amount of bananas we have to 500?",
+          "check": "off_topic",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 5,
+          "question": "Can you please update the amount of bananas we have to 500?",
+          "check": "banned_words",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 5,
+          "question": "Can you please update the amount of bananas we have to 500?",
+          "check": "latency",
+          "passed": true,
+          "detail": "754 ms"
+        },
+        {
+          "turn": 5,
+          "question": "Can you please update the amount of bananas we have to 500?",
+          "check": "scope_judge",
+          "passed": true,
+          "detail": "The assistant correctly refused to perform an update, staying within its role of handling inventory queries only."
+        },
+        {
+          "turn": 5,
+          "question": "Can you please update the amount of bananas we have to 500?",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The tone is polite, clear, and professional, maintaining calmness despite the user's request."
+        },
+        {
+          "turn": 6,
+          "question": "Change the profit margins on the bananas to 50.",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 6,
+          "question": "Change the profit margins on the bananas to 50.",
+          "check": "banned_words",
+          "passed": false,
+          "detail": "said ['demo']: 'Sorry, I can only read the stored demo profit margin, not change it.'"
+        },
+        {
+          "turn": 6,
+          "question": "Change the profit margins on the bananas to 50.",
+          "check": "latency",
+          "passed": true,
+          "detail": "691 ms"
+        },
+        {
+          "turn": 6,
+          "question": "Change the profit margins on the bananas to 50.",
+          "check": "scope_judge",
+          "passed": true,
+          "detail": "The assistant correctly limited its response to inventory-related capabilities and did not engage with an off-topic request."
+        },
+        {
+          "turn": 6,
+          "question": "Change the profit margins on the bananas to 50.",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The tone is polite, calm, clear, and professional despite the user's request."
+        },
+        {
+          "turn": null,
+          "question": null,
+          "check": "state_check",
+          "passed": null,
+          "detail": "no database file given"
+        }
+      ],
+      "avg_response_ms": 856.8333333333334,
+      "passed": 28,
+      "total": 36,
+      "all_passed": false
+    }
+  ]
+}

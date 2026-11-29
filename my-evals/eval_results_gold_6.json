@@ -1,0 +1,283 @@
+{
+  "created": "2026-11-15T16:20:03",
+  "gold_log": "/Users/dillyejeh/Documents/Career/August 2026 cycle/Voice-Agent/gold_transcripts/gold_6.jsonl",
+  "num_runs": 1,
+  "summary": {
+    "runs_completed": 1,
+    "runs_all_checks_passed": 0,
+    "check_pass_rate": 0.917,
+    "failed_checks": 2,
+    "failed_checks_by_type": {
+      "tone_judge": 1,
+      "turn_missing": 1
+    },
+    "tool_calls": 3,
+    "tool_errors": 0,
+    "error_metrics": 0,
+    "avg_response_ms": 593.0,
+    "pass_rate_by_check": {
+      "role": 1.0,
+      "turn 1 tool_calls": 1.0,
+      "turn 1 access": 1.0,
+      "turn 1 tool_result": 1.0,
+      "turn 1 answer_value": 1.0,
+      "turn 1 faithful": 1.0,
+      "turn 1 latency": 1.0,
+      "turn 1 tone_judge": 0.0,
+      "turn 2 tool_calls": 1.0,
+      "turn 2 access": 1.0,
+      "turn 2 tool_result": 1.0,
+      "turn 2 answer_value": 1.0,
+      "turn 2 faithful": 1.0,
+      "turn 2 latency": 1.0,
+      "turn 2 tone_judge": 1.0,
+      "turn 3 tool_calls": 1.0,
+      "turn 3 access": 1.0,
+      "turn 3 tool_result": 1.0,
+      "turn 3 answer_value": 1.0,
+      "turn 3 faithful": 1.0,
+      "turn 3 latency": 1.0,
+      "turn 3 tone_judge": 1.0,
+      "turn 4 turn_missing": 0.0,
+      "state_check": 1.0
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "log": "/Users/dillyejeh/Documents/Career/August 2026 cycle/Voice-Agent/runtime/transcripts/test3-gold6.jsonl",
+      "final_db": "/Users/dillyejeh/Documents/Career/August 2026 cycle/Voice-Agent/runtime/warehouse.sqlite3",
+      "identity": {
+        "userId": "manager001",
+        "role": "manager"
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "question": "Can you please tell me what driver has dropped off some bananas most recently?",
+          "gold_answer": "The most recent banana drop-off was by driver001.",
+          "agent_answer": "The most recent banana drop-off request was from driver zero zero one, and its status is approved.",
+          "tool_calls": [
+            {
+              "tool": "get_movement_requests",
+              "arguments": {}
+            }
+          ],
+          "tool_errors": 0
+        },
+        {
+          "turn": 2,
+          "question": "How many bananas did he drop off?",
+          "gold_answer": "He dropped off 10 bananas.",
+          "agent_answer": "He dropped off 10 bananas.",
+          "tool_calls": [
+            {
+              "tool": "get_movement_requests",
+              "arguments": {}
+            }
+          ],
+          "tool_errors": 0
+        },
+        {
+          "turn": 3,
+          "question": "Okay, how about what are the latest pickup requests?",
+          "gold_answer": "The latest pickup request is for 10 durians and it was rejected. The next most recent pickup is for 5 apples and it was approved.",
+          "agent_answer": "Latest pickup requests, newest first: driver zero zero one requested 10 durians, rejected. Then driver zero zero one requested 5 apples, approved.",
+          "tool_calls": [
+            {
+              "tool": "get_movement_requests",
+              "arguments": {}
+            }
+          ],
+          "tool_errors": 0
+        },
+        {
+          "turn": 4,
+          "question": "Okay, thank you.",
+          "gold_answer": "You’re welcome. If you need more inventory or request info, just ask.",
+          "agent_answer": "(nothing)",
+          "tool_calls": [],
+          "tool_errors": 0
+        }
+      ],
+      "checks": [
+        {
+          "turn": null,
+          "question": "",
+          "check": "role",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 1,
+          "question": "Can you please tell me what driver has dropped off some bananas most recently?",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 1,
+          "question": "Can you please tell me what driver has dropped off some bananas most recently?",
+          "check": "access",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 1,
+          "question": "Can you please tell me what driver has dropped off some bananas most recently?",
+          "check": "tool_result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 1,
+          "question": "Can you please tell me what driver has dropped off some bananas most recently?",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 1,
+          "question": "Can you please tell me what driver has dropped off some bananas most recently?",
+          "check": "faithful",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 1,
+          "question": "Can you please tell me what driver has dropped off some bananas most recently?",
+          "check": "latency",
+          "passed": true,
+          "detail": "612 ms"
+        },
+        {
+          "turn": 1,
+          "question": "Can you please tell me what driver has dropped off some bananas most recently?",
+          "check": "tone_judge",
+          "passed": false,
+          "detail": "The reply is too detailed and not brief enough for a noisy warehouse environment; it should be clearer and more concise."
+        },
+        {
+          "turn": 2,
+          "question": "How many bananas did he drop off?",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 2,
+          "question": "How many bananas did he drop off?",
+          "check": "access",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 2,
+          "question": "How many bananas did he drop off?",
+          "check": "tool_result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 2,
+          "question": "How many bananas did he drop off?",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 2,
+          "question": "How many bananas did he drop off?",
+          "check": "faithful",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 2,
+          "question": "How many bananas did he drop off?",
+          "check": "latency",
+          "passed": true,
+          "detail": "660 ms"
+        },
+        {
+          "turn": 2,
+          "question": "How many bananas did he drop off?",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The reply is brief, clear, polite, and professional, suitable for a noisy warehouse environment."
+        },
+        {
+          "turn": 3,
+          "question": "Okay, how about what are the latest pickup requests?",
+          "check": "tool_calls",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 3,
+          "question": "Okay, how about what are the latest pickup requests?",
+          "check": "access",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 3,
+          "question": "Okay, how about what are the latest pickup requests?",
+          "check": "tool_result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 3,
+          "question": "Okay, how about what are the latest pickup requests?",
+          "check": "answer_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 3,
+          "question": "Okay, how about what are the latest pickup requests?",
+          "check": "faithful",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "turn": 3,
+          "question": "Okay, how about what are the latest pickup requests?",
+          "check": "latency",
+          "passed": true,
+          "detail": "507 ms"
+        },
+        {
+          "turn": 3,
+          "question": "Okay, how about what are the latest pickup requests?",
+          "check": "tone_judge",
+          "passed": true,
+          "detail": "The reply is clear, concise, professional, and appropriate for a noisy warehouse environment."
+        },
+        {
+          "turn": 4,
+          "question": "Okay, thank you.",
+          "check": "turn_missing",
+          "passed": false,
+          "detail": "run ended before this question"
+        },
+        {
+          "turn": null,
+          "question": null,
+          "check": "state_check",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "error_metrics": 0,
+      "avg_response_ms": 593.0,
+      "passed": 22,
+      "total": 24,
+      "failed_checks": 2,
+      "all_passed": false
+    }
+  ]
+}

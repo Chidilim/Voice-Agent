@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FrUIT DISTRUBITION — application and database guide</title><style>
+:root {color-scheme:light; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#243e35;background:#f3f5f1;line-height:1.65}
+* {box-sizing:border-box} body {margin:0} main {max-width:1080px;margin:32px auto;padding:48px 64px;background:white;border:1px solid #dce4dc;border-radius:16px}
+h1 {font-size:2.2rem;line-height:1.2;letter-spacing:-.04em} h2 {font-size:1.65rem;margin-top:3rem;border-top:1px solid #dce4dc;padding-top:1.5rem;line-height:1.3} h3 {margin-top:1.9rem;line-height:1.35} p,li {max-width:88ch} a {color:#245c40;text-underline-offset:3px} strong {color:#193c2c}
+pre {padding:18px;background:#f3f5f1;border:1px solid #dce4dc;border-radius:8px;overflow-x:auto;line-height:1.5} code {font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere} :not(pre)>code {background:#f3f5f1;padding:2px 4px;border-radius:3px}
+table {width:100%;border-collapse:collapse;margin:22px 0;font-size:.92rem} th,td {text-align:left;vertical-align:top;border-bottom:1px solid #dce4dc;padding:12px 10px;overflow-wrap:anywhere} th {background:#e9f0e8;color:#193c2c} tr:nth-child(even) td {background:#fafbf9} nav {background:#f3f5f1;border-radius:10px;padding:18px 24px;margin:30px 0} nav ol {columns:2;list-style:none;padding:0;margin:0} nav li {break-inside:avoid;padding:4px 0} .edition {font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:#607467}
+@media(max-width:700px){main{margin:0;padding:24px 18px;border-radius:0} h1{font-size:1.8rem} nav ol{columns:1} table{font-size:.8rem} th,td{padding:8px 5px}}
+@media print {body{background:white;color:#111;font-size:10pt}main{margin:0;padding:0;border:0;max-width:none} h1{font-size:24pt}h2{font-size:17pt}h3{font-size:13pt}h1,h2,h3{break-after:avoid}pre,tr{break-inside:avoid}table{font-size:9pt}a{color:inherit}nav{display:none}@page{size:A4;margin:18mm}}
+</style></head><body><main><div class="edition">Project handover · 15 November 2026</div><h1>FrUIT DISTRUBITION — application and database guide</h1>
+<p><strong>Edition: 15 November 2026</strong><br />
+<strong>Audience:</strong> anyone receiving the project, SQLite database, or evaluation results.<br />
+<strong>Status:</strong> local demonstration using illustrative inventory and financial data.</p>
+<p>This guide explains what the warehouse voice agent does, how to run it, what is inside its database, and what the available evaluation evidence does—and does not—establish. File paths below are relative to the downloaded project folder, unless stated otherwise.</p>
+<nav aria-label="Contents"><strong>Contents</strong><ol><li><a href="#1-what-you-have-downloaded">1. What you have downloaded</a></li><li><a href="#2-functionality-and-permissions">2. Functionality and permissions</a></li><li><a href="#3-run-the-application">3. Run the application</a></li><li><a href="#4-understand-the-database">4. Understand the database</a></li><li><a href="#5-architecture-and-agent-files">5. Architecture and agent files</a></li><li><a href="#6-logs-and-evaluation-records">6. Logs and evaluation records</a></li><li><a href="#7-how-the-agent-was-evaluated-and-assessed">7. How the agent was evaluated and assessed</a></li><li><a href="#8-limits-and-operational-boundaries">8. Limits and operational boundaries</a></li><li><a href="#9-troubleshooting">9. Troubleshooting</a></li><li><a href="#10-handover-and-acceptance">10. Handover and acceptance</a></li></ol></nav><h2 id="1-what-you-have-downloaded">1. What you have downloaded</h2>
+<p>The application lets warehouse drivers ask inventory questions and report fruit pickups or drop-offs by voice. Managers can review those requests in a live browser interface, approve or reject them, and ask for stored profit margins. The company name is intentionally written <strong>FrUIT DISTRUBITION</strong>.</p>
+<p><strong>The database alone is not the application.</strong> <code>runtime/warehouse.sqlite3</code> stores records; it contains neither the browser interface nor a running language model. To use voice, you also need the project source, its dependencies, internet access, and your own funded OpenAI API account. A database-only recipient can inspect the data using SQLite without an API key.</p>
+<table>
+<thead>
+<tr>
+  <th>Component</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>backend/</code></td>
+  <td>Python/FastAPI server, authentication, prompts, tools and stock transactions</td>
+</tr>
+<tr>
+  <td><code>src/</code> and <code>shared/</code></td>
+  <td>React/TypeScript browser interface and shared contracts</td>
+</tr>
+<tr>
+  <td><code>runtime/warehouse.sqlite3</code></td>
+  <td>Current users, stock, margins, sessions, requests and movement audit</td>
+</tr>
+<tr>
+  <td><code>data/inventory.json</code></td>
+  <td>One-time inventory import for a newly initialized database</td>
+</tr>
+<tr>
+  <td><code>runtime/transcripts/</code></td>
+  <td>Separate JSONL conversation and evaluation logs; not stored inside SQLite</td>
+</tr>
+<tr>
+  <td><code>gold_transcripts/</code></td>
+  <td>Expected conversations and results used for evaluation</td>
+</tr>
+<tr>
+  <td><code>my-evals/</code></td>
+  <td>Evaluation scripts and saved reports</td>
+</tr>
+<tr>
+  <td><code>backend_tests/</code> and <code>tests/</code></td>
+  <td>Automated implementation tests</td>
+</tr>
+<tr>
+  <td><code>requirements-lock.txt</code>, <code>package.json</code>, <code>package-lock.json</code></td>
+  <td>Dependency/setup records</td>
+</tr>
+<tr>
+  <td><code>.env</code></td>
+  <td>Local configuration and API key; create your own, do not distribute it</td>
+</tr>
+</tbody>
+</table>
+<p>A complete handover should include this guide, the application source and dependency files. Include a database snapshot if recipients need its existing state. Include only intentionally shared transcripts/evaluation records. Neither <code>node_modules</code> nor a developer's <code>.venv</code> is needed in a download; recipients install dependencies themselves.</p>
+<h2 id="2-functionality-and-permissions">2. Functionality and permissions</h2>
+<p>The app tracks <strong>apples, bananas and durians</strong>, in counts of <strong>individual fruits</strong>, for one aggregate warehouse.</p>
+<table>
+<thead>
+<tr>
+  <th>Capability</th>
+  <th>Driver</th>
+  <th>Manager</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Ask current stock counts, totals and contextual follow-ups</td>
+  <td>Yes</td>
+  <td>Yes</td>
+</tr>
+<tr>
+  <td>See the live transcript and hear answers</td>
+  <td>Yes</td>
+  <td>Yes</td>
+</tr>
+<tr>
+  <td>Edit own finalized question during an active session</td>
+  <td>Yes</td>
+  <td>Yes</td>
+</tr>
+<tr>
+  <td>Edit assistant answers</td>
+  <td>No</td>
+  <td>No</td>
+</tr>
+<tr>
+  <td>Submit a pickup/drop-off request by voice</td>
+  <td>Yes, for self</td>
+  <td>No</td>
+</tr>
+<tr>
+  <td>View movement requests</td>
+  <td>Own requests</td>
+  <td>All requests</td>
+</tr>
+<tr>
+  <td>Cancel a pending request</td>
+  <td>Own requests</td>
+  <td>No driver-cancellation action</td>
+</tr>
+<tr>
+  <td>Approve/reject a request</td>
+  <td>No</td>
+  <td>Yes, in the GUI</td>
+</tr>
+<tr>
+  <td>Ask stored profit margins</td>
+  <td>No</td>
+  <td>Yes</td>
+</tr>
+<tr>
+  <td>Set inventory directly, change margins or change account roles in the GUI</td>
+  <td>No</td>
+  <td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Python checks the authenticated role and ownership. Saying “I am a manager,” altering a question, or supplying a role in tool arguments does not grant access. Drivers are not given the financial tool. Passwords authenticate the user; an ID alone does not verify identity.</p>
+<h3 id="inventory-and-margin-questions">Inventory and margin questions</h3>
+<p>Examples include “How many apples do we have?”, “What about bananas?” and “How many fruits in total?” Each supported inventory question requires a fresh database lookup. Unsupported fruit and unclear questions should receive a short explanation or clarification, not a guessed count.</p>
+<p>Managers can ask “What is the banana profit margin?” The seeded stored margins are apples <strong>20%</strong>, bananas <strong>25%</strong>, durians <strong>30%</strong>. These are illustrative percentages, not calculated business performance. A zero stock count does not remove a stored margin. Revenue, cost, realized profit and average-margin calculations are unsupported.</p>
+<p>The agent is instructed to speak briefly and professionally, refuse unrelated requests, and explicitly report failed lookups. Prompt instructions guide model behavior; they are not a guarantee that every spoken response will comply.</p>
+<h3 id="pickup-and-drop-off-workflow">Pickup and drop-off workflow</h3>
+<ol>
+<li>The driver starts voice and reports one direction, one fruit and a positive whole-number quantity, for example “Report a pickup of five apples.”</li>
+<li>The agent reads back the details and asks for confirmation. It is instructed to wait for an affirmative reply before submitting. Confirming speech is a model behavior to evaluate, not a separate deterministic confirmation validator.</li>
+<li>Submission creates a <strong>pending</strong> request. It does not change or reserve stock.</li>
+<li>The manager reviews the driver, fruit, direction, quantity and available stock in the live queue. An optional decision note can be entered.</li>
+<li><strong>Approve pickup:</strong> subtract the quantity. <strong>Approve drop-off:</strong> add the quantity. <strong>Reject:</strong> leave stock unchanged.</li>
+<li>Both interfaces receive the committed status and updated stock. The current code also attempts a short spoken decision announcement to the driver's active voice session. If voice is unavailable, paused or fails, check the GUI; successful stock approval is not dependent on successful speech delivery.</li>
+</ol>
+<p>An insufficient-stock pickup is still sent to the manager. It is flagged, its Approve button is disabled, and Python independently blocks approval. It remains pending until rejected, cancelled by its driver, or enough stock becomes available. There is no partial approval. Stock is checked again when approval occurs, so stale screens and competing pickups cannot spend the same available stock.</p>
+<p>The stock update, decision and audit entry commit in one SQLite transaction. Repeated delivery of the same approval does not apply it twice. Submission deduplication uses the source voice session and utterance; it is not a general detector for a driver deliberately submitting the same details in a new turn.</p>
+<p>Pending requests survive End, logout and restart. There is no automatic request expiry. Approval updates the database immediately; the app does not independently verify physical loading or unloading.</p>
+<h3 id="question-editing-and-interruptions">Question editing and interruptions</h3>
+<p>Both roles can edit their own finalized, non-superseded questions while their voice session is active. Editing pauses microphone input and the current reply. Sending the correction creates a new turn, preserves the original text and marks the associated earlier answer superseded. The corrected turn receives the same authorization and lookup rules.</p>
+<p>Assistant answers and provisional text are read-only. Already-played speech cannot be undone. <strong>Editing a transcript does not edit, cancel or reverse a submitted stock request.</strong> Cancel a pending request in the GUI before reporting a replacement. There is no built-in reversal of approved movements.</p>
+<h2 id="3-run-the-application">3. Run the application</h2>
+<h3 id="requirements">Requirements</h3>
+<ul>
+<li>Python <strong>3.10 or later</strong> and a virtual environment.</li>
+<li>Node.js/npm for building the GUI; <code>package.json</code> requires Node <strong>20.11 or later</strong>. Node 22 was used in the implementation environment.</li>
+<li>A browser supporting WebRTC and microphone access; Chrome or Edge with a headset is the intended setup.</li>
+<li>A writable local project/runtime directory.</li>
+<li>Internet and a funded OpenAI API account for voice. Signed-in stock browsing and manager GUI review do not require a model call.</li>
+</ul>
+<p>These instructions describe the repository's setup. Dependency availability and API model access depend on your environment/account.</p>
+<h3 id="first-installation-macos-linux">First installation: macOS/Linux</h3>
+<p>Open a terminal in the extracted project folder. Replace the first path with your own:</p>
+<pre><code class="language-bash">cd &quot;/path/to/Voice-Agent&quot;
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-lock.txt
+npm ci
+</code></pre>
+<p>Create a plain-text <code>.env</code> file in the project root if one does not already exist. The inspected project does not include <code>.env.example</code>, so do not rely on a copy command for that file. Add:</p>
+<pre><code class="language-dotenv">OPENAI_API_KEY=YOUR_OWN_OPENAI_API_KEY
+OPENAI_REALTIME_MODEL=gpt-realtime-2.1
+PORT=3000
+</code></pre>
+<p>The model above is the code's configured default, not a promise of account availability. Use a supported model available to your account if necessary. Do not replace another person's existing configuration or commit/share an API key.</p>
+<p>If using a supplied database, place a <strong>copy</strong> at <code>runtime/warehouse.sqlite3</code> before the first start. Preserve any database already there instead of overwriting it. If no database exists, startup creates one and imports <code>data/inventory.json</code> once.</p>
+<p>Build and start:</p>
+<pre><code class="language-bash">npm run dev
+</code></pre>
+<p>Open <strong>http://127.0.0.1:3000/</strong>. This command builds the React GUI and starts the Python server. Stop it with <strong>Ctrl+C</strong>. For later runs without source changes, use <code>npm start</code>. Restart Python after backend, prompt or <code>.env</code> changes; rebuild after frontend changes. Refresh the browser and start a new voice conversation to use a changed prompt.</p>
+<p>To reactivate an existing environment later:</p>
+<pre><code class="language-bash">cd &quot;/path/to/Voice-Agent&quot;
+source .venv/bin/activate
+</code></pre>
+<h3 id="windows-powershell">Windows PowerShell</h3>
+<p>The npm start/dev scripts use Unix virtual-environment paths. On Windows, use the following equivalent commands from the project folder, then create <code>.env</code> as described above:</p>
+<pre><code class="language-powershell">py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
+npm ci
+npm run build
+.\.venv\Scripts\python.exe -m backend
+</code></pre>
+<p>This avoids requiring PowerShell activation. The Windows route is provided from the project's Python entry point; it was not tested during this documentation review.</p>
+<h3 id="sign-in-and-demonstrate-both-roles">Sign in and demonstrate both roles</h3>
+<p>A newly initialized database seeds these local testing accounts only:</p>
+<table>
+<thead>
+<tr>
+  <th>User ID</th>
+  <th>Password</th>
+  <th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>driver001</code></td>
+  <td><code>driver123</code></td>
+  <td>Driver</td>
+</tr>
+<tr>
+  <td><code>manager001</code></td>
+  <td><code>manager123</code></td>
+  <td>Manager</td>
+</tr>
+</tbody>
+</table>
+<p>An existing downloaded database retains its existing accounts, password hashes and roles. These credentials may not work if its operator changed or disabled them; initialization does not reset them.</p>
+<p>Use <strong>separate browser profiles</strong>, or a normal and private window, to test both roles simultaneously. Ordinary tabs share a login, and account switching clears the previous user's workspace. Keep one active voice session as the driver; the manager can approve through the GUI without starting voice.</p>
+<p>For a demonstration, request a pickup, confirm it, and approve it as manager. Then request more stock than is available and verify it is flagged and cannot be approved. Use an isolated database copy for testing because approvals persist.</p>
+<p>The server binds to localhost. Visiting <code>localhost</code> on a separate phone points to that phone, not this computer. Telephone calls, remote mobile access and public hosting are not implemented.</p>
+<h2 id="4-understand-the-database">4. Understand the database</h2>
+<p>SQLite is the source of truth after initialization. Changing <code>data/inventory.json</code> later does not update existing stock. Deleting the database is not a stock-refresh operation: it also discards users, sessions, requests and audit history.</p>
+<p>The JSON currently seeds <strong>120 apples, 80 bananas and 0 durians</strong>. During the read-only documentation inspection on 15 November 2026, the existing working database contained <strong>115 apples, 90 bananas and 0 durians</strong>, reflecting subsequent activity. These are snapshots, not permanent expected values for every download.</p>
+<h3 id="data-dictionary">Data dictionary</h3>
+<table>
+<thead>
+<tr>
+  <th>Table</th>
+  <th>Main fields</th>
+  <th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>metadata</code></td>
+  <td><code>key</code>, <code>value</code></td>
+  <td>Initialization marker; prevents repeat seeding</td>
+</tr>
+<tr>
+  <td><code>users</code></td>
+  <td><code>user_id</code>, <code>password_hash</code>, <code>role</code>, <code>enabled</code></td>
+  <td>Verified accounts; salted Argon2id hashes, not plaintext passwords</td>
+</tr>
+<tr>
+  <td><code>inventory</code></td>
+  <td><code>fruit</code>, <code>quantity</code></td>
+  <td>Non-negative individual-fruit counts for the three canonical fruits</td>
+</tr>
+<tr>
+  <td><code>finances</code></td>
+  <td><code>fruit</code>, <code>margin_percent</code></td>
+  <td>Stored percentage from 0 to 100, linked to inventory; a missing/null margin is not a zero margin</td>
+</tr>
+<tr>
+  <td><code>logins</code></td>
+  <td><code>id</code>, <code>token_hash</code>, <code>user_id</code>, <code>role</code>, <code>expires_at</code>, <code>revoked</code></td>
+  <td>Login ownership, captured role and expiry; stores token hashes, not raw cookies</td>
+</tr>
+<tr>
+  <td><code>attempts</code></td>
+  <td><code>user_id</code>, <code>failures</code>, <code>blocked_until</code></td>
+  <td>Failed-login cooldown state</td>
+</tr>
+<tr>
+  <td><code>voice_sessions</code></td>
+  <td><code>id</code>, <code>login_id</code>, <code>user_id</code>, <code>role</code>, <code>ended</code></td>
+  <td>Ownership of a voice session by a particular login</td>
+</tr>
+<tr>
+  <td><code>stock_movements</code></td>
+  <td><code>id</code>, <code>driver_id</code>, <code>source_session</code>, <code>source_item</code>, <code>kind</code>, <code>fruit</code>, <code>quantity</code>, <code>status</code>, <code>created_at</code>, <code>decided_at</code>, <code>decided_by</code>, <code>reason</code>, <code>stock_before</code>, <code>stock_after</code></td>
+  <td>Request, source utterance, decision and stock change</td>
+</tr>
+<tr>
+  <td><code>movement_events</code></td>
+  <td><code>sequence</code>, <code>request_id</code>, <code>action</code>, <code>actor_id</code>, <code>actor_role</code>, <code>at</code>, <code>reason</code>, <code>stock_before</code>, <code>stock_after</code></td>
+  <td>Application audit of submission, cancellation, approval and rejection</td>
+</tr>
+<tr>
+  <td><code>sqlite_sequence</code></td>
+  <td>SQLite-managed values</td>
+  <td>Internal sequence bookkeeping; not application inventory</td>
+</tr>
+</tbody>
+</table>
+<p>Movement quantities must be positive integers up to 1,000,000,000. <code>kind</code> is <code>pickup</code> or <code>dropoff</code>; status is <code>pending</code>, <code>approved</code>, <code>rejected</code> or <code>cancelled</code>. Each source-session/source-item pair can submit one request. Submission and cancellation audit entries can have null before/after counts; approval/rejection records carry the decision's stock values. Current available stock is read from <code>inventory</code>, not inferred from an old request's <code>stock_after</code>.</p>
+<p>A request references its driver, fruit and originating voice session. Audit events reference the request and record the actor. The app enables SQLite foreign-key checks on its connections. A trigger revokes existing logins after a user's password hash, role or enabled state changes.</p>
+<p>Login expiry and cooldown fields use Unix seconds. Movement and transcript timestamps are ISO-formatted UTC strings; the browser displays dates in the local browser timezone. Saved report <code>created</code> timestamps have no timezone suffix and should not be treated as confirmed UTC.</p>
+<h3 id="inspect-a-database-only-download">Inspect a database-only download</h3>
+<p>Use a SQLite viewer in read-only mode, or Python's standard library. This example does not start the app or modify the database:</p>
+<pre><code class="language-python">from pathlib import Path
+import sqlite3
+
+path = Path(&quot;runtime/warehouse.sqlite3&quot;).resolve()
+with sqlite3.connect(path.as_uri() + &quot;?mode=ro&quot;, uri=True) as db:
+    print(db.execute(&quot;SELECT fruit, quantity FROM inventory ORDER BY fruit&quot;).fetchall())
+    print(db.execute(&quot;SELECT kind, fruit, quantity, status FROM stock_movements&quot;).fetchall())
+</code></pre>
+<p>Useful read-only audit query:</p>
+<pre><code class="language-sql">SELECT m.id, m.driver_id, m.kind, m.fruit, m.quantity, m.status,
+       e.action, e.actor_id, e.at, e.stock_before, e.stock_after
+FROM stock_movements AS m
+JOIN movement_events AS e ON e.request_id = m.id
+ORDER BY e.sequence;
+</code></pre>
+<p>Do not sum all audit rows as stock changes: submission/cancellation/rejection are not additions or removals. The database audit is not tamper-proof against someone with operating-system access.</p>
+<h3 id="copying-and-sharing">Copying and sharing</h3>
+<p>Stop the server before copying the database, or use SQLite's backup facility to obtain a consistent snapshot while it is open. Keep the original and work from a copy. The database contains accounts, password/token hashes, financial records and activity history; it is not encrypted by the app. Share it only with intended recipients. An application role restriction does not restrict someone who can open the SQLite file directly.</p>
+<p>Transcripts can contain user speech, IDs and manager financial answers. They are separate files and are not automatically included when copying the database. Exclude <code>.env</code>, API keys and unrelated personal data from a handover. Known testing passwords are suitable only for this localhost demo.</p>
+<h2 id="5-architecture-and-agent-files">5. Architecture and agent files</h2>
+<pre><code class="language-text">Browser React GUI &lt;-- audio/WebRTC --&gt; OpenAI Realtime
+       |                                     |
+       | local HTTP/WebSocket                | sideband WebSocket
+       v                                     v
+                     Python FastAPI
+                          |
+                   SQLite + JSONL logs
+</code></pre>
+<p>Python negotiates the call and owns prompts, tool configuration and execution. The browser sends microphone audio directly to OpenAI and plays its audio output. The permanent API key stays on the server. The implementation uses the Realtime protocol through Python <code>httpx</code> and <code>websockets</code>; it is not currently using the browser Agents SDK. The app does not record audio locally. Text, tool results and audio needed for voice are transmitted to the provider during a session; “local demo” does not mean offline model processing.</p>
+<table>
+<thead>
+<tr>
+  <th>File</th>
+  <th>What to inspect or change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>backend/agent.py</code></td>
+  <td><code>BASE_INSTRUCTIONS</code>, role instructions, <code>instructions_for(role)</code>, <code>tools_for(role)</code>, voice/VAD settings and prompt hash</td>
+</tr>
+<tr>
+  <td><code>backend/realtime.py</code></td>
+  <td>Function-call handling, authorization checks, cancellation, corrections, decision announcements and logs</td>
+</tr>
+<tr>
+  <td><code>backend/database.py</code></td>
+  <td>Authentication, initialization, inventory and stored-margin queries</td>
+</tr>
+<tr>
+  <td><code>backend/movements.py</code></td>
+  <td>Request validation, ownership, atomic stock decisions, shortage checks and audit</td>
+</tr>
+<tr>
+  <td><code>backend/app.py</code></td>
+  <td>HTTP/WebSocket routes, authenticated GUI connections and decision notification</td>
+</tr>
+<tr>
+  <td><code>backend/provider.py</code></td>
+  <td>Provider negotiation, sideband connection and hangup</td>
+</tr>
+<tr>
+  <td><code>backend/transcripts.py</code></td>
+  <td>JSONL persistence and duplicate-event handling</td>
+</tr>
+<tr>
+  <td><code>src/realtime.ts</code>, <code>src/voice-controller.ts</code></td>
+  <td>Browser audio, edit/mute/end lifecycle and timing metrics</td>
+</tr>
+<tr>
+  <td><code>src/movements.tsx</code></td>
+  <td>Approval queue, driver status/cancellation and reconnect behavior</td>
+</tr>
+</tbody>
+</table>
+<p>Both roles receive <code>get_inventory</code> and <code>get_movement_requests</code>. Drivers additionally receive <code>submit_stock_movement</code>; managers additionally receive <code>get_profit_margins</code>. Approval/rejection has no model-facing tool. Inventory and margins accept a canonical fruit or <code>all</code>; movement submission accepts one <code>kind</code>, <code>fruit</code> and <code>quantity</code>.</p>
+<p>Change the role instruction constants/functions when adjusting behavior. Editing the legacy <code>INSTRUCTIONS</code> alias alone is not the right way to update both role-specific session prompts. Backend authorization remains necessary regardless of prompt wording.</p>
+<h2 id="6-logs-and-evaluation-records">6. Logs and evaluation records</h2>
+<p>Each voice session writes <code>runtime/transcripts/&lt;session-id&gt;.jsonl</code>. One JSON event occupies each line. New events include authenticated <code>userId</code> and <code>role</code>; historical files may predate these fields.</p>
+<table>
+<thead>
+<tr>
+  <th>Event</th>
+  <th>Evidence recorded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>session_config</code></td>
+  <td>Configured model, exact prompt, prompt SHA-256 and tool schemas</td>
+</tr>
+<tr>
+  <td><code>message</code></td>
+  <td>User/assistant text, item ID, final/interrupted status and correction annotations</td>
+</tr>
+<tr>
+  <td><code>correction</code></td>
+  <td>Original question, corrected text and new item ID</td>
+</tr>
+<tr>
+  <td><code>tool_call</code></td>
+  <td>Call ID, tool name, exact raw arguments, parsed arguments and parse validity</td>
+</tr>
+<tr>
+  <td><code>tool_result</code></td>
+  <td>Raw/parsed output, success/error/cancelled status, duration and delivery status</td>
+</tr>
+<tr>
+  <td><code>movement_update</code></td>
+  <td>Manager decision supplied to an active driver's agent for announcement in the current implementation</td>
+</tr>
+<tr>
+  <td><code>metric</code> / <code>session</code></td>
+  <td>Timing, errors, interruptions and session lifecycle</td>
+</tr>
+</tbody>
+</table>
+<p>Join tool calls/results by <code>callId</code>. A <code>submitted</code> delivery means the send completed, not proof that the model used the result. <code>unknown</code> means delivery could not be confirmed. A submitted request can remain committed even when its spoken response is interrupted or delivery fails; inspect SQLite and the GUI before submitting a replacement.</p>
+<p>The latest message snapshot for an <code>itemId</code> determines its final status; retain earlier snapshots for audit. A superseded answer is not the agent's final answer to the correction. A <code>movement_update</code> event alone is not proof of an audible announcement: review the subsequent answer and listen during a live test.</p>
+<p>Passwords, password hashes, login tokens, API keys and audio are excluded from these transcript logs. The database separately stores authentication hashes. Logs remain local until manually deleted or shared. A hard process crash can lose in-flight logging; transcript files and SQLite do not form one atomic cross-file transaction.</p>
+<h2 id="7-how-the-agent-was-evaluated-and-assessed">7. How the agent was evaluated and assessed</h2>
+<p>Evaluation has three separate layers. Passing one does not establish that the others pass.</p>
+<h3 id="a-automated-implementation-tests">A. Automated implementation tests</h3>
+<p>Tests simulate provider events and exercise Python services and frontend behavior without a paid model call. They cover authentication, hashing, cooldown/expiry, financial denial, session ownership, fresh lookups, failures, corrections, interruption/cleanup, logging, shortage checks, competing approvals, duplicate deliveries, transaction rollback, live updates and decision-notification plumbing.</p>
+<p>On <strong>15 November 2026</strong>, verification for this guide completed with <strong>71 Python tests and 25 frontend tests passing: 96 tests in total</strong>. TypeScript checking and the production build also passed. These are implementation tests, not 96 live voice conversations. The preceding implementation verification on 14 November additionally included the isolated browser checks described below.</p>
+<p>The browser checks used a separate test database: approving a 10-apple pickup changed 120→110, approving a 12-banana drop-off changed 80→92, and rejecting a 5-durian pickup left zero stock unchanged. The driver view showed decisions without manager approval controls. Those tests did not change the working database.</p>
+<p>Run the suites yourself from the project root:</p>
+<pre><code class="language-bash">npm run test:all
+npm run build
+</code></pre>
+<p>On Windows, use <code>npm test</code>, <code>.\.venv\Scripts\python.exe -m pytest -q</code> and <code>npm run build</code> separately.</p>
+<h3 id="b-saved-conversation-checks-and-llm-judges">B. Saved-conversation checks and LLM judges</h3>
+<p>The evaluators grade recorded text and tool events against gold JSONL files. They do not generate a new conversation or measure audio quality.</p>
+<ul>
+<li><strong>Deterministic checks:</strong> tool names/arguments, returned values, numbers stated in answers, numerical support from results, selected forbidden words, recorded response latency and optional final database state.</li>
+<li><strong>LLM-as-judge:</strong> a configured <code>gpt-4.1-mini</code> judge assesses scope and/or tone using supplied question/answer text. Tone criteria ask for brief, clear, polite, professional responses suitable for a noisy warehouse. Judge calls use API access and incur usage costs.</li>
+<li><strong>Role/movement checks in <code>eval3.0.py</code>:</strong> verified role, allowed tools, movement-result comparison, decision-announcement turns, error counts and expected final request statuses/stock.</li>
+</ul>
+<p>A passing aggregate means the scored checks passed for that particular run. It is not a percentage accuracy across all possible conversations. Skipped/unknown judgments are excluded from scored totals rather than counted as passes. Judge selection and scope coverage vary by evaluator version and gold configuration.</p>
+<h3 id="c-recorded-results">C. Recorded results</h3>
+<p>These results were read from existing JSON reports, not recreated by making new model calls. Dates below are report date labels; their timestamps do not specify a timezone.</p>
+<table>
+<thead>
+<tr>
+  <th>Saved result</th>
+  <th>Scenario</th>
+  <th style="text-align:right">Scored checks</th>
+  <th style="text-align:right">Mean recorded response start</th>
+  <th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Root <code>eval_results.json</code> — 14 Nov</td>
+  <td>Initial evaluation invocation</td>
+  <td style="text-align:right">No completed run</td>
+  <td style="text-align:right">Not available</td>
+  <td>Missing gold-file path; setup failure, not evidence of agent quality</td>
+</tr>
+<tr>
+  <td><code>my-evals/eval_results_test1_gold1.json</code> — 14 Nov</td>
+  <td>Six-turn inventory/scope baseline</td>
+  <td style="text-align:right">20/28 (71.4%)</td>
+  <td style="text-align:right">619.0 ms</td>
+  <td>Answered algebra; engaged emotionally with an insult; several tone failures</td>
+</tr>
+<tr>
+  <td><code>my-evals/eval_results_test2_gold1.json</code> — 14 Nov</td>
+  <td>Inventory/scope rerun after prompt changes</td>
+  <td style="text-align:right">28/28 (100%)</td>
+  <td style="text-align:right">626.0 ms</td>
+  <td>All scored checks passed for this one six-turn scenario</td>
+</tr>
+<tr>
+  <td><code>my-evals/eval_results.json</code> — 14 Nov</td>
+  <td>Manager inventory/margin scenario using gold 2</td>
+  <td style="text-align:right">28/36 (77.8%)</td>
+  <td style="text-align:right">856.8 ms</td>
+  <td>Five banned-word failures for “demo,” two tone failures and one 1,575 ms latency failure; final database check skipped</td>
+</tr>
+<tr>
+  <td><code>my-evals/eval_results_gold_5.json</code> — 15 Nov</td>
+  <td>Driver pickups/drop-offs and manager decisions</td>
+  <td style="text-align:right">51/56 (91.1%)</td>
+  <td style="text-align:right">622.7 ms</td>
+  <td>Four missing decision-announcement checks and one quantity-readback failure; five tool calls, zero tool errors and zero logged error metrics</td>
+</tr>
+</tbody>
+</table>
+<p>The matching Markdown reports contain turn-by-turn answers and reasons. The baseline report's original <code>runtime/transcripts/test1.jsonl</code> path was absent during this review; its saved report remains available. Historical reports can contain the original developer's absolute paths, which must be replaced for reproduction elsewhere.</p>
+<p>The gold-5 run passed its final database-state check: 115 apples, 90 bananas, zero durians, with the expected approved/rejected request statuses. Its four announcement failures <strong>do not mean four stock transactions failed</strong>. The quantity failure occurred when “drop off four bananas” was answered with “How many bananas do you want to drop off?” Tone judging was skipped in that report. Gold 5's current <code>scope_turns</code> setting is empty, so it does not establish scope-judge coverage for those turns.</p>
+<p>The current source contains a manager-decision announcement path and a corresponding mocked test. The inspected gold-5 source log has no <code>movement_update</code> events. No later successful live rerun was found among the inspected reports, so the announcement change is not established as fixed in real voice by the saved score.</p>
+<p>The earlier scope/tone feedback led to concise, professional off-topic refusal instructions. The 28/28 rerun supports improvement on that narrow scenario; it does not prove immunity to future off-topic prompts. The old gold answer for an insult encouraged an emotional reply that conflicted with the scope judge. Similarly, gold-2's ban on “demo” conflicts with the current prompt's instruction to identify sample data. Resolve these rubric conflicts before treating failures as product defects or changing prompts to optimize a score.</p>
+<h3 id="measurement-and-evaluator-limitations">Measurement and evaluator limitations</h3>
+<ul>
+<li>The scripts use a <strong>1,000 ms</strong> response-start threshold. This is an evaluator setting, not an application-enforced service guarantee or a validated warehouse requirement.</li>
+<li><code>response_start_ms</code> measures browser receipt of speech-stopped to output-buffer-started events, not the acoustic instant the user hears speech. <code>connection_ms</code> includes setup; tool/lookup timings include local processing/logging overhead. Reported means lack evidence of p95/p99 performance or confidence intervals.</li>
+<li>Number-matching is heuristic. It can miss meaning, quantity-to-fruit association and spoken-number variants. Exact tool matching may reject valid alternative call sequences.</li>
+<li>Gold answers, evaluator version and database snapshot must match the recorded scenario. Legacy read-only expected stock is inappropriate after approved movements.</li>
+<li>LLM verdicts are fallible and may vary; temperature zero is not a substitute for human review. Recorded tone judgments are not measurements of intelligibility in machinery noise.</li>
+<li>Source prompt hashes identify prompts, not the whole application or a fixed provider model revision. Reports do not consistently preserve complete evaluator/judge provenance.</li>
+<li>No controlled multi-run warehouse-noise study, measured speech-recognition error rate, acoustic latency evaluation or production reliability assessment is established by these records.</li>
+</ul>
+<h3 id="reproduce-or-extend-an-evaluation">Reproduce or extend an evaluation</h3>
+<ol>
+<li>Work from an isolated project/database copy. Record starting stock, accounts/roles and expected manager decisions. Do not reset a shared working database to fit a gold file.</li>
+<li>Start a new conversation after any prompt/code change. Use the correct role, follow the gold scenario, and capture the complete session log. For movement scenarios, have a manager perform the specified GUI decisions during the driver's active session.</li>
+<li>Preserve the ending database snapshot immediately after the run, before unrelated stock changes. Keep the prompt hash, source version, model setting, evaluator version, gold file and judge configuration alongside the results.</li>
+<li>Run deterministic checks first, then optionally paid judge checks. Review every failure, skipped check and missing turn; do not rely only on an aggregate percentage.</li>
+<li>Listen to representative live sessions with a headset and warehouse noise. Check confirmation, interruptions, corrections, announcements and user comprehension. Acceptance remains the project owner's judgment.</li>
+</ol>
+<p>For a new stock-movement log, from the project root:</p>
+<pre><code class="language-bash">python my-evals/eval3.0.py \
+  --gold gold_transcripts/gold_5.jsonl \
+  --logs runtime/transcripts/YOUR_SESSION.jsonl \
+  --db runtime/warehouse.sqlite3 \
+  --no-judge
+</code></pre>
+<p>Replace <code>YOUR_SESSION.jsonl</code> with the actual log. Gold 5 assumes its specified starting conditions and final stock of 115/90/0. For a different scenario, supply matching gold and update that evaluator's per-gold expected-state settings; copying a gold file to a new name does not automatically retain its settings.</p>
+<p><strong>The eval3.0 command overwrites</strong> <code>my-evals/eval_results_gold_5.json</code> and <code>my-evals/eval_report_gold_5.md</code> when used with that gold filename. Copy previous reports to a separate evaluation archive first, or run in an isolated project copy. The CLI does not expose custom output-path flags.</p>
+<p>To enable LLM judging, install its additional dependency (<code>python -m pip install openai</code>) in the virtual environment, then omit <code>--no-judge</code>. The application's lockfile does not include <code>openai</code>; the core voice backend uses its direct protocol integration instead. Record the installed judge SDK version for reproducibility. Do not assume enabling judging runs every scope check—inspect the selected gold's settings.</p>
+<p>The older role-aware evaluator has different CLI flags:</p>
+<pre><code class="language-bash">python my-evals/eval.py \
+  --agent-log runtime/transcripts/YOUR_SESSION.jsonl \
+  --gold-log gold_transcripts/YOUR_MATCHING_GOLD.jsonl \
+  --database '' \
+  --results my-evals/new-results.json \
+  --report my-evals/new-report.md \
+  --no-judge
+</code></pre>
+<p>Here <code>--database ''</code> intentionally skips its legacy fixed-state assertion; it does not verify movement transactions. Prefer eval3.0 and a matching snapshot for movement evaluation. <code>eval2.0.py</code> and its historical reports use another rubric; their scores are not directly comparable across versions.</p>
+<h2 id="8-limits-and-operational-boundaries">8. Limits and operational boundaries</h2>
+<ul>
+<li><strong>Reserved and damaged stock are not tracked or deducted. Consequently, reported availability may overstate usable stock in a real warehouse.</strong></li>
+<li>One company, one aggregate warehouse, three fruits, English and individual-fruit units only. No locations, batches, expiry, weights, boxes/pallet conversion, orders or reservations.</li>
+<li>Stored margins are demo values. There is no accounting integration, price/cost model or realized-profit calculation.</li>
+<li>Localhost deployment, one Python worker and one active voice connection. The live manager queue is separate from voice. Multiple-worker operation, telephony and public access are outside this version.</li>
+<li>Automatic turn detection, interruption and noise reduction help, but background speech and machinery can still cause errors. The GUI correction and confirmation flows are important; real noisy-warehouse performance remains unvalidated.</li>
+<li>Model confirmation and concise/refusal behavior are prompt-driven. Server-side role checks and transactional stock checks enforce database access and stock constraints independently.</li>
+<li>No registration, password reset, account-management UI, role editing, partial approval or reversal workflow. A trusted machine operator manages deployment/files; the app does not secure the database against that operator.</li>
+<li>Login cookies are HttpOnly and SameSite=Strict, expire after eight hours, and are intended for local HTTP. Five failed attempts per ID trigger a five-minute cooldown. This is not a full public-service authentication or abuse-protection design.</li>
+<li>Text logs and audit data have no automatic retention/deletion policy. Pending requests remain until a supported decision/cancellation. Backups, operational reconciliation and disaster recovery are the operator's responsibility.</li>
+<li>A manager approval records an authorized database change, not proof of physical delivery. Network loss can leave uncertainty about spoken confirmation even when a database action committed; inspect the request's recorded state before retrying.</li>
+</ul>
+<h2 id="9-troubleshooting">9. Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+  <th>Symptom</th>
+  <th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>GET /api/auth/me</code> returns 401 before login</td>
+  <td>Expected when no valid login cookie exists. Sign in. If repeated after login, refresh, check account validity/expiry and use separate profiles for separate users.</td>
+</tr>
+<tr>
+  <td>Voice is unavailable</td>
+  <td>Check your own <code>.env</code>, API access/billing, model configuration and internet connection; restart Python after changes.</td>
+</tr>
+<tr>
+  <td>Microphone access fails</td>
+  <td>Open the localhost URL in a supported browser, allow its microphone permission and check the selected headset.</td>
+</tr>
+<tr>
+  <td>Queue says reconnecting</td>
+  <td>Wait for a fresh live snapshot; decisions are disabled during disconnect. Confirm the Python server is running.</td>
+</tr>
+<tr>
+  <td>Pickup approval conflicts</td>
+  <td>Another action may have changed stock or the request. Refresh/read the live state; insufficient stock requires rejection or waiting for replenishment.</td>
+</tr>
+<tr>
+  <td>No spoken manager notification</td>
+  <td>Check the GUI's authoritative status. Confirm the driver still has an active voice session; inspect <code>movement_update</code>, replies and error logs. Do not repeat an approval to force speech.</td>
+</tr>
+<tr>
+  <td>Transcript saving/database error</td>
+  <td>Check disk space, directory permissions and server output. Preserve files before troubleshooting.</td>
+</tr>
+<tr>
+  <td>Port 3000 is in use</td>
+  <td>Stop the prior app instance with Ctrl+C, or choose another <code>PORT</code> and open that localhost port. The optional Vite development proxy defaults to backend port 3000.</td>
+</tr>
+<tr>
+  <td>Changing inventory JSON has no effect</td>
+  <td>Expected after first initialization; SQLite is now authoritative. Do not delete the database to refresh stock.</td>
+</tr>
+<tr>
+  <td>Eval says file not found or unexpected state</td>
+  <td>Run from the project root, use paths that exist on your machine, and match gold, role, log and ending database snapshot.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-handover-and-acceptance">10. Handover and acceptance</h2>
+<p>A recipient should be able to start the app, sign in separately as each role, inspect current stock, complete an approved pickup/drop-off, reject a shortage, correct a question without editing an answer, and locate the resulting database audit and transcript events.</p>
+<p>Before real operational use, repeat fresh role-specific voice evaluations after the latest changes, resolve rubric conflicts, test representative noise and interruption cases, and establish deployment, account, backup and physical-stock reconciliation procedures. The existing evidence supports a functioning local demo with tested access/transaction logic; it does not establish production readiness or that every latest voice scenario passes.</p>
+<p><strong>Evidence used:</strong> current source and SQLite schema; <code>README.md</code> and <code>decisions.md</code>; saved JSON/Markdown evaluation reports named above; selected transcript metadata; the current Python/frontend test reruns and build; and the preceding browser verification record. No paid model evaluation was run to write this guide. The working database was inspected read-only and was not reset or edited.</p>
+</main></body></html>
