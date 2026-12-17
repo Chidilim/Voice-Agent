@@ -1,4 +1,4 @@
-# FrUIT DISTRUBITION warehouse voice agent
+# FRUIT DISTRUBITION warehouse voice agent
 
 A voice assistant for a fruit warehouse. Drivers ask about stock and request pickups and drop-offs by voice; a manager approves or rejects each request on screen, and the agent tells the driver the outcome out loud.
 
